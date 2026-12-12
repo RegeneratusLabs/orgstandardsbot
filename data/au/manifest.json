@@ -34,7 +34,8 @@
       "sha256": "659fa2669a0ab79976742541ea5981e147da3d90c02615613e0c70a5a24495e4",
       "status": "active",
       "license": "All rights reserved (written permission required)",
-      "redistribute": false
+      "redistribute": true,
+      "redistribution_permission": "Rights-holder permission granted; project owner representation, 2026-12-12"
     },
     {
       "id": "nasaa",
@@ -43,10 +44,11 @@
       "url": "https://nasaaorganic.org.au/wp-content/uploads/2025/07/NASAA-Organic-Standard-Feb-2016.pdf",
       "status": "active",
       "license": "All rights reserved (NASAA)",
-      "redistribute": false,
+      "redistribute": true,
       "local_path": "nasaa/nasaa-organic-standard-2016.pdf",
       "sha256": "8c3bceedd1ff4e9b9105ab0d7b42f95906e710ef7db28755a5c4e21ba3ec1bb4",
-      "effective_date": "2016-02-01"
+      "effective_date": "2016-02-01",
+      "redistribution_permission": "Rights-holder permission granted; project owner representation, 2026-12-12"
     }
   ]
 }

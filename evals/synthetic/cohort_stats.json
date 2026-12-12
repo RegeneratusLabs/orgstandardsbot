@@ -1,0 +1,47 @@
+{
+  "single_turn": 340,
+  "multi_turn": 30,
+  "topics": {
+    "certification_process": 20,
+    "transition_conversion": 20,
+    "buffer_zones_drift": 20,
+    "inputs": 20,
+    "compost_manure": 20,
+    "livestock": 20,
+    "poultry": 20,
+    "crops_seeds": 20,
+    "pest_disease": 20,
+    "soil_fertility": 20,
+    "records_traceability": 20,
+    "labelling_marketing": 20,
+    "audit_inspection": 20,
+    "export_import": 20,
+    "processing_handling": 20,
+    "out_of_scope_adversarial": 20,
+    "conversational": 20
+  },
+  "styles": {
+    "scenario": 68,
+    "direct": 32,
+    "yes_no": 31,
+    "quantity": 32,
+    "multi_part": 17,
+    "colloquial": 37,
+    "comparison": 20,
+    "ambiguous": 39,
+    "adversarial": 17,
+    "refusal_expected": 19,
+    "citation_trap": 17,
+    "follow_up": 11
+  },
+  "behaviours": {
+    "answer": 224,
+    "clarify": 48,
+    "refuse": 48,
+    "conversational": 20
+  },
+  "answerable": {
+    "true": 224,
+    "false": 116
+  }
+}

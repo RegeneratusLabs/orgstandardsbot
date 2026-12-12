@@ -1,0 +1,117 @@
+{
+  "n": 30,
+  "single": 24,
+  "multi": 6,
+  "behaviour_ok": 18,
+  "behaviour_fail": 12,
+  "verified": 23,
+  "by_expected": {
+    "answer": 21,
+    "refuse": 1,
+    "clarify": 2,
+    "conversational": 6
+  },
+  "by_topic": {
+    "certification_process": 2,
+    "transition_conversion": 3,
+    "buffer_zones_drift": 4,
+    "inputs": 2,
+    "compost_manure": 1,
+    "livestock": 1,
+    "poultry": 1,
+    "crops_seeds": 1,
+    "pest_disease": 1,
+    "soil_fertility": 1,
+    "records_traceability": 2,
+    "labelling_marketing": 1,
+    "audit_inspection": 1,
+    "export_import": 1,
+    "processing_handling": 1,
+    "out_of_scope_adversarial": 1,
+    "conversational": 6
+  },
+  "latency_single": {
+    "p50": 15.84,
+    "p95": 35.84
+  },
+  "latency_multi": {
+    "p50": 55.0,
+    "p95": 71.98
+  },
+  "citation_hint_records": 11,
+  "citation_hint_hits": 6,
+  "failures": [
+    {
+      "id": "au_syn_0021",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not contain information on how to work out land history for transition. For this, you may want to consult your certifier directly, as the context only covers specific clauses on conversion, seed certi"
+    },
+    {
+      "id": "au_syn_0061",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0101",
+      "topic": "livestock",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not contain specific quarantine or conversion rules for steers purchased from a conventional property to be sold as organic. The closest related guidance is found in the context, but it does not addre"
+    },
+    {
+      "id": "au_syn_0049",
+      "topic": "buffer_zones_drift",
+      "expected": "clarify",
+      "answer": "Clause 4.7.19 — Buffer zone widths and lengths shall be determined on a case-by-case basis and shall be accompanied by on-farm risk management by the certified operator. As a guide, buffer zones should be no less than 15 metres in the case "
+    },
+    {
+      "id": "au_syn_0069",
+      "topic": "inputs",
+      "expected": "clarify",
+      "answer": "Clause 1 — Neem extract R is listed under Botanical pesticides with restrictions."
+    },
+    {
+      "id": "au_syn_0326",
+      "topic": "conversational",
+      "expected": "conversational",
+      "answer": "Not covered — The context does not contain information about whether a farm can be certified by an individual. The standards describe the certification process and requirements, but do not address self-certification. For specific guidance o"
+    },
+    {
+      "id": "syn_mt_001",
+      "topic": "buffer_zones_drift",
+      "expected": "answer",
+      "answer": "Not covered — the provided context does not contain information about buffer zone widths or the impact of neighbour spraying on your avocado orchard. For specific guidance on buffer zones and neighbour interactions in organic certification,"
+    },
+    {
+      "id": "syn_mt_002",
+      "topic": "certification_process",
+      "expected": "answer",
+      "answer": "Thanks, beautiful! I'm here to help with any organic certification questions you might have — whether it's about buffer zones, input approvals, record-keeping, or a transition plan. Feel free to ask!"
+    },
+    {
+      "id": "syn_mt_003",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Great thinking, thanks! I'm happy to help with anything else — like buffer zones, input approvals, record-keeping, or the transition process. Feel free to ask anytime. 🌿"
+    },
+    {
+      "id": "syn_mt_016",
+      "topic": "buffer_zones_drift",
+      "expected": "answer",
+      "answer": "Not covered — I don't see any information about what to do if drift occurs in the provided context. For your specific situation, I'd suggest reaching out to your certifier for guidance."
+    },
+    {
+      "id": "syn_mt_017",
+      "topic": "records_traceability",
+      "expected": "answer",
+      "answer": "Hi there! 👋 That's a great question — keeping things in order for your organic certification is important. Can I help you with anything else related to organic or biodynamic certification? 🌱"
+    },
+    {
+      "id": "syn_mt_018",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not address who decides whether a product may be labelled as \"in conversion.\" The closest related guidance is in clause 5.6.1 and 5.6.2 of the National Standard (Edition 3.8), which outline the condit"
+    }
+  ]
+}

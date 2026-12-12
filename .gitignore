@@ -32,6 +32,13 @@ out/
 !/data/*/
 /data/*/*
 !/data/*/manifest.json
+# Standards sources are published with explicit rights-holder permission.
+!/data/au/aco/
+!/data/au/aco/**
+!/data/au/nasaa/
+!/data/au/nasaa/**
+!/data/au/national/
+!/data/au/national/**
 
 # IDE
 .vscode/
@@ -78,10 +85,3 @@ stress_report*.json
 /replay_results.txt
 /urea_test_result.txt
 /judge_probe_out.txt
-
-# Raw eval data containing verbatim standards excerpts. ACO/NASAA are
-# redistribute=false in data/au/manifest.json; keep generated gold/answer
-# dumps local. Scripts, reports and synthetic question schemas remain tracked.
-/evals/synthetic/*.jsonl
-/evals/synthetic/*.json
-/evals/synthetic/*.csv

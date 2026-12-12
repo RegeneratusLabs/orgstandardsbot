@@ -1,0 +1,3 @@
+{"id": "fresh_001", "verdict": "equivalent", "reason": "The candidate states the same rule and label name as the gold under Clause 2.1.", "finish": "stop"}
+{"id": "fresh_070", "verdict": "equivalent", "reason": "The candidate states the same governing rule under Clause 4.4.1: re-certification is unavailable until all requirements of the Standard are met, with no fixed waiting period.", "finish": "stop"}
+{"id": "fresh_094", "verdict": "equivalent", "reason": "The candidate correctly states the Clause 5.6.3 requirement that production water meet at least WHO potable drinking water standards, and its additional sprouts-specific condition is consistent rather than contradictory.", "finish": "stop"}

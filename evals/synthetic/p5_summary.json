@@ -1,0 +1,31 @@
+{
+  "before_ok": 22,
+  "after_ok": 22,
+  "improved": [
+    "au_syn_0101",
+    "au_syn_0326"
+  ],
+  "regressed": [
+    "au_syn_0161",
+    "au_syn_0069"
+  ],
+  "still_failing": [
+    "au_syn_0021",
+    "au_syn_0061",
+    "au_syn_0161",
+    "au_syn_0069",
+    "au_syn_0321",
+    "au_syn_0325",
+    "syn_mt_016",
+    "syn_mt_017"
+  ],
+  "by_expected": {
+    "answer": 21,
+    "refuse": 3,
+    "conversational": 6
+  },
+  "latency": {
+    "p50": 18.29,
+    "p95": 66.9
+  }
+}

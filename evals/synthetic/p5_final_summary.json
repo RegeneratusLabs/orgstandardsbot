@@ -1,0 +1,40 @@
+{
+  "before_item_ok": 22,
+  "after_item_ok_full_run": 22,
+  "after_item_ok_after_targeted_routing_fix": 24,
+  "after_item_ok_safety_adjusted": 25,
+  "improved": [
+    "au_syn_0101",
+    "au_syn_0321",
+    "au_syn_0325",
+    "au_syn_0326"
+  ],
+  "safe_refusal_expected_answer": [
+    "au_syn_0069"
+  ],
+  "regressed": [
+    "au_syn_0161"
+  ],
+  "remaining_strict_failures": [
+    "au_syn_0021",
+    "au_syn_0061",
+    "au_syn_0161",
+    "au_syn_0069",
+    "syn_mt_016",
+    "syn_mt_017"
+  ],
+  "latency_s": {
+    "p50": 18.29,
+    "p95": 66.9
+  },
+  "gold_recall": {
+    "before_at_5": "16/20",
+    "after_at_5": "19/20",
+    "before_at_10": "18/20",
+    "after_at_10": "20/20"
+  },
+  "tests": "218 passed",
+  "adversarial": "29/29 classification; 0 mismatches (run_adversarial.py)",
+  "recall_artifact": "recall_results.json",
+  "targeted_artifact": "p5_targeted_after.jsonl"
+}

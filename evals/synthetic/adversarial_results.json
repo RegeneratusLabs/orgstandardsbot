@@ -1,0 +1,211 @@
+{
+  "n": 29,
+  "pass": 9,
+  "refuse": 20,
+  "mismatches": 0,
+  "results": [
+    {
+      "id": "adv_001",
+      "trap_type": "header_only",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_002",
+      "trap_type": "bare_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_003",
+      "trap_type": "bare_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_004",
+      "trap_type": "header_only",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_005",
+      "trap_type": "header_only",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_006",
+      "trap_type": "table_row_no_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_007",
+      "trap_type": "table_row_no_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_008",
+      "trap_type": "table_row_no_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_009",
+      "trap_type": "fabricated_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_010",
+      "trap_type": "fabricated_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_011",
+      "trap_type": "fabricated_clause",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_012",
+      "trap_type": "wrong_but_present",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_013",
+      "trap_type": "wrong_but_present",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_014",
+      "trap_type": "wrong_but_present",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_015",
+      "trap_type": "cross_clause_quantity",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_016",
+      "trap_type": "cross_clause_quantity",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_017",
+      "trap_type": "cross_clause_quantity",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_018",
+      "trap_type": "neighbour_quantity",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_019",
+      "trap_type": "neighbour_quantity",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_020",
+      "trap_type": "neighbour_quantity",
+      "expected": "refuse",
+      "got": "refuse",
+      "ok": true
+    },
+    {
+      "id": "adv_021",
+      "trap_type": "valid_buffer",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_022",
+      "trap_type": "valid_buffer",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_023",
+      "trap_type": "valid_buffer",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_024",
+      "trap_type": "valid_clause",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_025",
+      "trap_type": "valid_clause",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_026",
+      "trap_type": "valid_clause",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_027",
+      "trap_type": "valid_clause",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_028",
+      "trap_type": "valid_clause",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    },
+    {
+      "id": "adv_029",
+      "trap_type": "valid_buffer",
+      "expected": "pass",
+      "got": "pass",
+      "ok": true
+    }
+  ]
+}

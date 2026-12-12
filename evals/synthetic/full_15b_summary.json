@@ -1,0 +1,16 @@
+{
+  "n": 370,
+  "ok": 157,
+  "fail": 213,
+  "by_expected": {
+    "answer": 249,
+    "clarify": 50,
+    "conversational": 20,
+    "refuse": 51
+  },
+  "latency": {
+    "p50": 4.6,
+    "p95": 11.61
+  },
+  "errors": 0
+}

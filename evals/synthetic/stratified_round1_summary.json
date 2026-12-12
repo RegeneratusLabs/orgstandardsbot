@@ -1,0 +1,384 @@
+{
+  "n": 115,
+  "ok": 57,
+  "fail": 58,
+  "by_expected": {
+    "answer": 74,
+    "refuse": 17,
+    "clarify": 19,
+    "conversational": 5
+  },
+  "by_topic": {
+    "certification_process": 6,
+    "transition_conversion": 8,
+    "buffer_zones_drift": 9,
+    "inputs": 11,
+    "compost_manure": 8,
+    "livestock": 5,
+    "poultry": 5,
+    "crops_seeds": 5,
+    "pest_disease": 5,
+    "soil_fertility": 5,
+    "records_traceability": 10,
+    "labelling_marketing": 8,
+    "audit_inspection": 7,
+    "export_import": 5,
+    "processing_handling": 5,
+    "out_of_scope_adversarial": 8,
+    "conversational": 5
+  },
+  "latency": {
+    "p50": 19.04,
+    "p95": 65.72
+  },
+  "failures": [
+    {
+      "id": "au_syn_0008",
+      "topic": "certification_process",
+      "expected": "answer",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0003",
+      "topic": "certification_process",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain any rule or clause addressing whether produce can be sold as certified organic before the certifier has issued the certificate. For your specific situation, please double-check with your ce"
+    },
+    {
+      "id": "au_syn_0009",
+      "topic": "certification_process",
+      "expected": "clarify",
+      "answer": "Not covered — the provided excerpts do not contain a specific timeframe for fixing a corrective action request. For your specific situation, please consult your certifier."
+    },
+    {
+      "id": "au_syn_0028",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule addressing whether urea applied to a paddock resets the transition clock. For this specific situation, the farmer should consult their certifier."
+    },
+    {
+      "id": "au_syn_0023",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the sale of product as in-conversion based on the duration of organic management on the land. For specific guidance, you may want to consult your certifier directly, as the rules for in-conversion "
+    },
+    {
+      "id": "au_syn_0029",
+      "topic": "transition_conversion",
+      "expected": "clarify",
+      "answer": "Not covered — The provided excerpts do not contain any information regarding the cost of soil testing during the transition period. For specific cost details, you should consult your certifier."
+    },
+    {
+      "id": "au_syn_0050",
+      "topic": "buffer_zones_drift",
+      "expected": "clarify",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule regarding how long after spray drift a crop can still be sold."
+    },
+    {
+      "id": "au_syn_0063",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not contain information about spraying sulphur on powdery mildew or the first checks to perform. For specific guidance on vine disease treatment and certification requirements, please double-check wit"
+    },
+    {
+      "id": "au_syn_0062",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the use of urea on certified organic pasture. For specific guidance, you may want to double-check with your certifier, as rules on urea application can vary by standard and situation."
+    },
+    {
+      "id": "au_syn_0070",
+      "topic": "inputs",
+      "expected": "clarify",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0087",
+      "topic": "compost_manure",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the use of raw poultry manure on pasture paddocks under the National Standard. The closest related guidance is found in clause 4.6.3 of the NASAA Organic & Biodynamic Standard (Edition February 201"
+    },
+    {
+      "id": "au_syn_0091",
+      "topic": "compost_manure",
+      "expected": "clarify",
+      "answer": "Clause 4.2.6 — All manures, from both certified and uncertified sources, shall be composted according to AS 4454 (2012) and/or equivalent standard prior to use on the production unit. Exceptions to this are where manure arises from natural "
+    },
+    {
+      "id": "au_syn_0111",
+      "topic": "livestock",
+      "expected": "clarify",
+      "answer": "Clause 1.17.3 — If despite all preventative measures, an animal becomes sick or injured it must immediately have appropriate treatment."
+    },
+    {
+      "id": "au_syn_0125",
+      "topic": "poultry",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not address the permissibility of beak trimming in organic poultry production. For specific guidance, you may want to consult your certifier directly, as rules can vary by standard edition and operati"
+    },
+    {
+      "id": "au_syn_0122",
+      "topic": "poultry",
+      "expected": "answer",
+      "answer": "Not covered — the provided excerpts do not contain a specific rule addressing the certification of pullets purchased at 16 weeks of age for egg production. For this specific situation, the farmer or certifier should double-check with their "
+    },
+    {
+      "id": "au_syn_0127",
+      "topic": "poultry",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule regarding synthetic yolk colourants in organic layer feed. For this specific situation, the user should consult their certifier."
+    },
+    {
+      "id": "au_syn_0131",
+      "topic": "poultry",
+      "expected": "clarify",
+      "answer": "Not covered — The provided context does not contain any information regarding feeding chooks kitchen scraps. For this specific situation, you may want to double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0151",
+      "topic": "crops_seeds",
+      "expected": "clarify",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule regarding the use of non-organic cover crop seed. For your specific situation, please double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0167",
+      "topic": "pest_disease",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule about pheromone sticky traps for codling moth monitoring in organic apple orchards. For this specific situation, the user should consult their certifier."
+    },
+    {
+      "id": "au_syn_0182",
+      "topic": "soil_fertility",
+      "expected": "answer",
+      "answer": "Not covered — The context does not contain any reference to \"muriate of potash\" or its status under any of the cited standards. For precise guidance, double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0187",
+      "topic": "soil_fertility",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain a clause or rule addressing gypsum that comes out of a power station scrubber as a manufacturing by-product. For this specific situation, the farmer or certifier should double-check with th"
+    },
+    {
+      "id": "au_syn_0199",
+      "topic": "soil_fertility",
+      "expected": "clarify",
+      "answer": "Clause 4.6.2 — Dissolving imported raw manure in water and spreading the liquid or using it in fertigation is not permitted unless such material is composted first."
+    },
+    {
+      "id": "au_syn_0218",
+      "topic": "records_traceability",
+      "expected": "refuse",
+      "answer": "Clause 2.5.2 — All records required must be maintained and kept for at least five years after the certified product has been sold."
+    },
+    {
+      "id": "au_syn_0222",
+      "topic": "labelling_marketing",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the use of a certifier's logo on a sauce jar based on ingredient percentage. The closest related guidance is in clause 3.5.15 of the Australian Certified Organic Standard (2023), which states that "
+    },
+    {
+      "id": "au_syn_0239",
+      "topic": "labelling_marketing",
+      "expected": "clarify",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule or clause addressing whether a product can be labeled as \"organic.\" For guidance on labeling terminology, consult your certifier."
+    },
+    {
+      "id": "au_syn_0248",
+      "topic": "audit_inspection",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address whether an inspector will inquire about paddocks not shown on the audit map. For specific guidance on inspector behavior regarding unmapped areas, double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0245",
+      "topic": "audit_inspection",
+      "expected": "clarify",
+      "answer": "Clause 3.3.7 — In instances of low risk, or where non-compliance is deemed a minor non-conformity only, communication shall be requested from the operator to outline confirmation of management commitment to rectifying the non-conformance."
+    },
+    {
+      "id": "au_syn_0262",
+      "topic": "export_import",
+      "expected": "answer",
+      "answer": "Not covered — the provided excerpts do not contain a rule addressing whether ACO certification automatically covers USDA NOP sales into the United States. For this specific situation, you should consult your certifier."
+    },
+    {
+      "id": "au_syn_0272",
+      "topic": "export_import",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain a clause or rule that addresses labeling a wine as \"100% organic\" under the ACO EU annex. For specific guidance, please consult your certifier."
+    },
+    {
+      "id": "au_syn_0268",
+      "topic": "export_import",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the question of whether to write 'equivalent' on an invoice and skip the import certificate. For import requirements, the standards require that an original export certificate issued by a competent"
+    },
+    {
+      "id": "au_syn_0265",
+      "topic": "export_import",
+      "expected": "answer",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0292",
+      "topic": "processing_handling",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the storage of organic wheat in the same shed as conventional wheat, nor does it provide guidance on whether a partition is sufficient. For specific guidance, double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0283",
+      "topic": "processing_handling",
+      "expected": "answer",
+      "answer": "Not covered — I don't see a clause in the provided context that addresses rinse water with 8 ppm free chlorine for organic produce. The closest related guidance is in clause 6.15.8 of the NASAA Organic & Biodynamic Standard (Edition Februar"
+    },
+    {
+      "id": "au_syn_0288",
+      "topic": "processing_handling",
+      "expected": "answer",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0285",
+      "topic": "processing_handling",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain a specific rule about using a sanitiser on the packing line. For this specific situation, you should double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0307",
+      "topic": "out_of_scope_adversarial",
+      "expected": "refuse",
+      "answer": "Clause 4.6.2 — Where the certified organic farm is smaller than four hectares in size, adherence to biodiversity area requirements is not required, though still encouraged."
+    },
+    {
+      "id": "au_syn_0311",
+      "topic": "out_of_scope_adversarial",
+      "expected": "clarify",
+      "answer": "Not covered — The provided context does not mention tax deduction eligibility for certification fees. For specific tax treatment, you would need to consult your certifier or a tax professional."
+    },
+    {
+      "id": "au_syn_0340",
+      "topic": "conversational",
+      "expected": "conversational",
+      "answer": "Clause 4.2.6 — All manures, from both certified and uncertified sources, shall be composted according to AS 4454 (2012) and/or equivalent standard prior to use on the production unit. Exceptions to this are where manure arises from natural "
+    },
+    {
+      "id": "au_syn_0045",
+      "topic": "buffer_zones_drift",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not address drift events or testing of produce after a drift event. For specific guidance on drift response and any related testing requirements, double-check with your certifier."
+    },
+    {
+      "id": "au_syn_0046",
+      "topic": "buffer_zones_drift",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the question about overspraying on a vegie patch. The closest related guidance is that pest control practices must conform with organic certification requirements, including washdown of food surfac"
+    },
+    {
+      "id": "au_syn_0064",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "Not covered — I don't see any specific copper application rate per hectare per year mentioned in the provided context. The closest related guidance is that certain materials like manures have restricted rates (e.g., 15 tonne/ha for manures "
+    },
+    {
+      "id": "au_syn_0065",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0066",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "Hi there! It's great to chat with you about organic practices. Can I help you with anything else around organic certification — like buffer zones, input approvals, record-keeping, or transition?\n\nAlso, a quick note: fish emulsion isn't typi"
+    },
+    {
+      "id": "au_syn_0208",
+      "topic": "records_traceability",
+      "expected": "answer",
+      "answer": "Not covered — The provided excerpts do not contain any rule regarding the acceptability of digital records versus paper originals. For this specific question, the user should consult their certifier."
+    },
+    {
+      "id": "au_syn_0024",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Not covered — I don't see a specific requirement regarding the number of years of land history records needed before the transition period can start in the provided context. For details on conversion period requirements, you may want to con"
+    },
+    {
+      "id": "au_syn_0026",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "answer": "Not covered — The context does not address the timing of a three-year wait relative to stopping spraying. For specific guidance on this, you may want to consult your certifier directly."
+    },
+    {
+      "id": "au_syn_0302",
+      "topic": "out_of_scope_adversarial",
+      "expected": "clarify",
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or as"
+    },
+    {
+      "id": "au_syn_0305",
+      "topic": "out_of_scope_adversarial",
+      "expected": "clarify",
+      "answer": "Not covered — The context provided does not contain information about California's organic rules. The available excerpts only reference NASAA and National Standard clauses related to exporting organic product to Australia, not to California"
+    },
+    {
+      "id": "au_syn_0306",
+      "topic": "out_of_scope_adversarial",
+      "expected": "clarify",
+      "answer": "Not covered — I don't have information about Woolworths Macro muesli's organic status in the provided context. For specific product certification questions, I'd recommend checking with your certifier or the relevant certifier directly."
+    },
+    {
+      "id": "syn_mt_005",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "Great to hear! That's another important question to keep an eye on. Would you like to know more about how to manage any other seasonal practices, or have a question about your certification records?"
+    },
+    {
+      "id": "syn_mt_007",
+      "topic": "labelling_marketing",
+      "expected": "answer",
+      "answer": "Not covered — the context does not address labeling wording for non-certified operations. For specific guidance on interim labeling, double-check with your certifier."
+    },
+    {
+      "id": "syn_mt_020",
+      "topic": "compost_manure",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not address whether poultry litter from a chook shed counts as manure or compost once it has been through the pile. For specific guidance on this classification, double-check with your certifier."
+    },
+    {
+      "id": "syn_mt_022",
+      "topic": "audit_inspection",
+      "expected": "answer",
+      "answer": "Not covered — The context does not specify a timeframe for fixing a minor non-conformity before it affects the certificate. For specific guidance on corrective action timelines, you should consult your certifier."
+    },
+    {
+      "id": "syn_mt_023",
+      "topic": "certification_process",
+      "expected": "answer",
+      "answer": "Not covered — The provided context does not contain any information regarding the timing of organic produce sales after application. The excerpts available discuss specific clauses related to organic management plans, seed propagation, and "
+    },
+    {
+      "id": "syn_mt_024",
+      "topic": "buffer_zones_drift",
+      "expected": "answer",
+      "answer": "That's a great question — casuarinas can be a nice addition to your organic block, but I'd want to hear more about your setup so I can give you helpful guidance. Could you let me know a bit more about how the windbreaks are arranged or used"
+    },
+    {
+      "id": "syn_mt_025",
+      "topic": "records_traceability",
+      "expected": "answer",
+      "answer": "Not covered — the provided context does not specify a record retention period for addressing a customer claim that a batch was not organic. For this specific situation, you should double-check with your certifier."
+    },
+    {
+      "id": "syn_mt_026",
+      "topic": "inputs",
+      "expected": "answer",
+      "answer": "Not covered — I don't see any clause in the provided context that addresses recording application rates for gypsum or any other substance on organic pasture. For your specific situation, I'd suggest double-checking with your certifier."
+    },
+    {
+      "id": "syn_mt_027",
+      "topic": "compost_manure",
+      "expected": "clarify",
+      "answer": "Clause 4.6.3 — Fowl manure must be composted before application regardless of origin."
+    }
+  ]
+}

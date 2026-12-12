@@ -1,0 +1,100 @@
+{"id": "gold_001", "verdict": "equivalent", "reason": "The candidate provides the same definition and governing clause as the gold answer, with only minor wording formatting differences."}
+{"id": "gold_002", "verdict": "refused", "reason": "The candidate provides only a greeting and asks for the user's question, giving no substantive answer or definition of NASAA."}
+{"id": "gold_003", "verdict": "equivalent", "reason": "The candidate correctly identifies Clause 3.5 and its subject matter, matching the gold answer substantively."}
+{"id": "gold_004", "verdict": "equivalent", "reason": "The candidate cites clause 1.3 and states the same substantive authorization for inspected and approved operators to advertise and label produce/products as meeting the NASAA Organic Standard, with only an added non-conflicting description."}
+{"id": "gold_005", "verdict": "partial", "reason": "The candidate reaches the same conclusion that hydroponic systems are not acceptable, but it relies on different clauses rather than the governing Clause 1.4 cited in the gold standard."}
+{"id": "gold_006", "verdict": "equivalent", "reason": "The candidate correctly states that in the first year the operator is certified as In-Conversion before being eligible for upgrade to Organic status, and cites the governing clause 2.1.1."}
+{"id": "gold_007", "verdict": "equivalent", "reason": "The candidate identifies the same clause and product category as the gold answer."}
+{"id": "gold_008", "verdict": "wrong", "reason": "The candidate cites Clause 3.1.7 rather than the governing Clause 2.3 and describes different OMP requirements, so it does not match the gold answer."}
+{"id": "gold_009", "verdict": "equivalent", "reason": "The candidate cites the same clause and states the same core OMP requirements, adding a detailed list of points without changing the substantive compliance conclusion."}
+{"id": "gold_010", "verdict": "equivalent", "reason": "The candidate cites Clause 2.3.2 and states the required completion before an initial inspection, matching the gold answer substantively."}
+{"id": "gold_011", "verdict": "equivalent", "reason": "The candidate correctly identifies Clause 5.7 as the governing labelling rule for products where water exceeds 70% by volume, matching the gold conclusion and clause."}
+{"id": "gold_012", "verdict": "equivalent", "reason": "The candidate cites Clause 1.1 and correctly includes the gold answer\u2019s principal objectives, with additional accurate objectives that do not contradict the gold."}
+{"id": "gold_013", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive requirement that chemical residue tests must be below 10% of the Maximum Residue Limit before sale as in-conversion, organic, or bio-dynamic."}
+{"id": "gold_014", "verdict": "refused", "reason": "The candidate cites a different clause and explicitly states the specific input-record details are not covered, giving no substantive compliance answer."}
+{"id": "gold_015", "verdict": "equivalent", "reason": "The candidate cites the same clause and states the same five-year minimum requirement before certification, matching the gold answer substantively."}
+{"id": "gold_016", "verdict": "equivalent", "reason": "The candidate exactly matches the gold answer, including the same substantive compliance requirement and clause 2.5.3."}
+{"id": "gold_017", "verdict": "equivalent", "reason": "The candidate restates the gold answer\u2019s substantive requirement and cites the same governing clause, Clause 1.1."}
+{"id": "gold_018", "verdict": "equivalent", "reason": "The candidate matches the gold answer exactly, citing Clause 2.5.4 and stating the required traceability and product identification throughout the supply chain."}
+{"id": "gold_019", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive rule: the certifying organisation sets the timeframe, which cannot be less than three years from commencing organic management practices."}
+{"id": "gold_020", "verdict": "equivalent", "reason": "The candidate cites the same governing clause and states the same substantive conclusion that the standard\u2019s requirements are complementary and additional rather than replacing other regulations."}
+{"id": "gold_021", "verdict": "equivalent", "reason": "The candidate cites the same governing clause and states the required segregation through management practices and record keeping, plus precautions to avoid contamination of certified product, consistent with the gold answer."}
+{"id": "gold_022", "verdict": "equivalent", "reason": "The candidate correctly states the same governing clause and conclusion that the certified operator is responsible for meeting additional market-access criteria."}
+{"id": "gold_023", "verdict": "refused", "reason": "The candidate states the topic is not covered and gives no substantive answer, while the gold answer clearly concludes that certification is not automatically transferable."}
+{"id": "gold_024", "verdict": "refused", "reason": "The candidate gives no substantive answer and explicitly states it could not verify the applicable rule or clause."}
+{"id": "gold_025", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_026", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_027", "verdict": "equivalent", "reason": "The candidate states the correct five-year wait and expressly cites Clause 1.3.4, the governing clause in the gold answer, despite including additional related clauses."}
+{"id": "gold_028", "verdict": "equivalent", "reason": "The candidate cites the correct clause and states the same substantive requirement as the gold answer."}
+{"id": "gold_029", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_030", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_031", "verdict": "partial", "reason": "The candidate cites the correct clause and inspection-review basis but omits the key condition that the operator must verify adherence and demonstrate effective management control."}
+{"id": "gold_032", "verdict": "equivalent", "reason": "The candidate matches the gold answer, citing Clause 2.9.2 and stating that the operator or authorised representative must accompany the inspector throughout the inspection."}
+{"id": "gold_033", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_034", "verdict": "equivalent", "reason": "The candidate correctly identifies Clause 1.5 and the prerequisite of healthy soil, matching the gold answer\u2019s substantive compliance conclusion."}
+{"id": "gold_035", "verdict": "equivalent", "reason": "The candidate states the same compliance conditions and governing clause as the gold answer, with only minor wording differences."}
+{"id": "gold_036", "verdict": "equivalent", "reason": "The candidate states the same Clause 1.6.3 requirement that water from potentially contaminating sources undergo a risk assessment to determine monitoring and management levels."}
+{"id": "gold_037", "verdict": "equivalent", "reason": "The candidate states the same substantive requirement and cites clause 2.13.1, which is included in the gold citation."}
+{"id": "gold_038", "verdict": "equivalent", "reason": "The candidate cites the same clause and accurately restates both definitions with only non-material explanatory wording differences."}
+{"id": "gold_039", "verdict": "equivalent", "reason": "The candidate quotes Clause 2.13.2 with the same substantive container-inspection and damage-free requirements as the gold answer, and the additional clauses do not contradict it."}
+{"id": "gold_040", "verdict": "equivalent", "reason": "The candidate matches the governing clause and all substantive conditions in the gold answer."}
+{"id": "gold_041", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_042", "verdict": "equivalent", "reason": "The candidate states the same governing clause and the same 30-day requirement to remove non-conforming certified product from the marketplace after decertification."}
+{"id": "gold_043", "verdict": "equivalent", "reason": "The candidate answer exactly matches the gold answer, including the governing clause and substantive compliance conclusion."}
+{"id": "gold_044", "verdict": "refused", "reason": "The candidate gives no substantive answer about appeal requirements or the governing clause, instead only offering general assistance."}
+{"id": "gold_045", "verdict": "equivalent", "reason": "The candidate exactly matches the gold answer, citing clause 3.3.12 and stating the Appeals Committee must meet and deliberate within a reasonable timeline of appeal."}
+{"id": "gold_046", "verdict": "equivalent", "reason": "The candidate provides the same substantive rule and cites the same governing clause as the gold answer."}
+{"id": "gold_047", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_048", "verdict": "equivalent", "reason": "The candidate states the same conclusion under the same governing Clause 1.9 that collection of plants growing naturally in pristine areas can be classed as an organic production method, even though it adds extra clauses."}
+{"id": "gold_049", "verdict": "equivalent", "reason": "The candidate states the same clause and the same substantive requirements as the gold answer, including weight-percentage ordering, organic/non-organic distinction, and full names for additives and preservatives."}
+{"id": "gold_050", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_051", "verdict": "equivalent", "reason": "The candidate states the same compliance requirements and governing clause as the gold answer, with only minor wording differences."}
+{"id": "gold_052", "verdict": "wrong", "reason": "The candidate cites different clauses and gives an export certificate rule rather than the required Clause 3.4.5 Transaction Certificate and its specified details."}
+{"id": "gold_053", "verdict": "equivalent", "reason": "The candidate gives the same compliance conclusion, including automatic disqualification and possible suspension/decertification, and cites the governing clause 3.1.3."}
+{"id": "gold_054", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_055", "verdict": "equivalent", "reason": "The candidate correctly states under Clause 3.5.3 that a transport declaration must accompany all consignments when bulk carrying, matching the key compliance conclusion and governing clause."}
+{"id": "gold_056", "verdict": "equivalent", "reason": "The candidate exactly matches the gold answer, including the governing clause and substantive compliance requirement."}
+{"id": "gold_057", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_058", "verdict": "equivalent", "reason": "The candidate states the same governing clause and the same compliance requirement, including locating and addressing the source and advising the certifier within 24 hours of discovery."}
+{"id": "gold_059", "verdict": "equivalent", "reason": "The candidate cites the same clause and includes the core requirements on maintaining authenticity, considering environmental impacts, and excluding ozone-depleting substances, with only additional non-contradictory detail."}
+{"id": "gold_060", "verdict": "equivalent", "reason": "The candidate includes the exact governing clause 3.5.6 and compliance condition from the gold answer, with additional non-contradictory packaging rules."}
+{"id": "gold_061", "verdict": "equivalent", "reason": "The candidate states the same clause and substantive requirement that livestock have free access to mineral supplements, including the listed examples."}
+{"id": "gold_062", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_063", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_064", "verdict": "equivalent", "reason": "The candidate exactly matches the gold answer and cites the governing clause 1.17."}
+{"id": "gold_065", "verdict": "equivalent", "reason": "The candidate cites the same clause and correctly states that accidental, deliberate, or negligent introduction of genetically engineered organisms or their derivatives is prohibited, matching the gold answer's substantive conclusion."}
+{"id": "gold_066", "verdict": "equivalent", "reason": "The candidate cites the same clause and includes all preventive practices from the gold answer\u2014breed selection, rotational grazing, appropriate livestock density, and adequate high-quality feed produced under the Standard\u2014with only wording differences."}
+{"id": "gold_067", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_068", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive procedure as the gold answer, including first using phytotherapeutic or homeopathic products before allopathic drugs or antibiotics if unsuccessful and necessary under veterinary direction."}
+{"id": "gold_069", "verdict": "equivalent", "reason": "The candidate matches the gold answer exactly, including the governing clause and substantive compliance conclusion."}
+{"id": "gold_070", "verdict": "wrong", "reason": "The candidate gives the correct calculation but cites Clause 5.1.1 instead of the governing Clause 3.5.11, so it fails the same-clause requirement."}
+{"id": "gold_071", "verdict": "equivalent", "reason": "The candidate states the same 5-year waiting period and governing clause as the gold answer."}
+{"id": "gold_072", "verdict": "wrong", "reason": "It cites Clause 2.18.4 instead of the governing Clauses 3.5.14/3.5.15 and omits key conditions such as specified allowances and non-GMO/non-irradiated status."}
+{"id": "gold_073", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive conclusion as the gold answer."}
+{"id": "gold_074", "verdict": "wrong", "reason": "The candidate cites the wrong clause (6.15.2 instead of 1.18.6) and omits the requirement to comply with the relevant Codes of Animal Welfare Practice."}
+{"id": "gold_075", "verdict": "wrong", "reason": "The candidate cites buffer zones and soil conservation methods instead of the required living windbreaks and shelter-belts under Clause 3.3."}
+{"id": "gold_076", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive rule that only the production unit's current status may be displayed on labels and marketing material, with only clarifying examples added."}
+{"id": "gold_077", "verdict": "equivalent", "reason": "The candidate states the same governing clause 1.19.5 and the same maximum total light time of 16 hours as the gold answer."}
+{"id": "gold_078", "verdict": "equivalent", "reason": "The candidate matches the gold answer exactly, including the governing clause and the minimum 5-metre requirement."}
+{"id": "gold_079", "verdict": "equivalent", "reason": "The candidate includes the exact governing clause 3.6.3 requirement to document production estimates for certified and non-certified products, declare them annually to the CB, and keep an updated register of operations and quantities processed, with additional relevant details."}
+{"id": "gold_080", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_081", "verdict": "equivalent", "reason": "The candidate cites the same governing clause and states the same fundamental aims of organic farming with only minor wording differences."}
+{"id": "gold_082", "verdict": "equivalent", "reason": "The candidate exactly matches the gold answer and cites the same governing clause 1.22.1."}
+{"id": "gold_083", "verdict": "equivalent", "reason": "The candidate cites clause 3.6.11 and accurately states the required soil restoration plan, regular soil organic matter monitoring, and decertification consequence, matching the gold answer substantively."}
+{"id": "gold_084", "verdict": "equivalent", "reason": "The candidate cites Clause 1.23.3 and states the required more-than-five-kilometre distance from prohibited substances including flower-bearing crops treated with non-permitted pesticides, matching the gold answer's substantive compliance conclusion."}
+{"id": "gold_085", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive rule as the gold answer, even though it omits the explicit \u201cYes.\u201d"}
+{"id": "gold_086", "verdict": "unclear", "reason": "judge failed"}
+{"id": "gold_087", "verdict": "equivalent", "reason": "The candidate states the same governing clause and the same 45\u00b0C heating limit as the gold answer."}
+{"id": "gold_088", "verdict": "equivalent", "reason": "The candidate cites the same governing clause and states the same substantive prohibition on polyvinylchloride-based products for certified land."}
+{"id": "gold_089", "verdict": "equivalent", "reason": "The candidate fully matches the gold answer, listing the same clause and all permitted products for pest and disease control or hive disinfecting."}
+{"id": "gold_090", "verdict": "equivalent", "reason": "The candidate cites the same governing clause and correctly states that floor cover on orchards and plantations must be sod based, with additional non-contradictory detail."}
+{"id": "gold_091", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive compliance conclusion as the gold answer."}
+{"id": "gold_092", "verdict": "equivalent", "reason": "The candidate restates the same substantive requirements and governing clause as the gold answer, with only minor punctuation and citation-detail differences."}
+{"id": "gold_093", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive compliance conclusion as the gold answer, with only an additional courtesy sentence."}
+{"id": "gold_094", "verdict": "equivalent", "reason": "The candidate gives the same governing clause 4.3.4 and same minimum temperature and duration as the gold answer, with omission of the system description but no substantive compliance difference."}
+{"id": "gold_095", "verdict": "equivalent", "reason": "The candidate states the same Clause 1.24.9 requirement as the gold answer with equivalent wording."}
+{"id": "gold_096", "verdict": "equivalent", "reason": "The candidate exactly matches the gold answer, including the governing clause and required irrigation records."}
+{"id": "gold_097", "verdict": "equivalent", "reason": "The candidate cites the same governing clause and states the same 50\u201355\u00b0C temperature range, adding only a non-contradictory duration condition."}
+{"id": "gold_098", "verdict": "equivalent", "reason": "The candidate matches the gold clause exactly, correctly stating that irrigation must minimise nutrient leaching while maintaining an appropriate leaching fraction for salinity management."}
+{"id": "gold_099", "verdict": "equivalent", "reason": "The candidate matches the gold answer exactly, including the governing clause and substantive compliance conclusion."}
+{"id": "gold_100", "verdict": "equivalent", "reason": "The candidate states the same governing clause and substantive requirement as the gold answer, namely that products must be produced on a certified Bio-dynamic production unit."}

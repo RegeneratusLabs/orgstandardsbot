@@ -1,0 +1,115 @@
+{
+  "raw_behaviour_ok": 18,
+  "corrected_behaviour_ok": 20,
+  "corrected_fail": 10,
+  "single_corrected_ok": 18,
+  "multi_corrected_ok": 2,
+  "multi_partial_followups": 4,
+  "verified": 26,
+  "by_expected": {
+    "answer": 21,
+    "refuse": 1,
+    "clarify": 2,
+    "conversational": 6
+  },
+  "failures": [
+    {
+      "id": "au_syn_0021",
+      "kind": "single",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "scored_turn": 0,
+      "answer": "Not covered — The provided context does not contain information on how to work out land history for transition. For this, you may want to consult your certifier directly, as the context only covers specific clauses on conversion, seed certification, and livestock conversion limits."
+    },
+    {
+      "id": "au_syn_0061",
+      "kind": "single",
+      "topic": "inputs",
+      "expected": "answer",
+      "scored_turn": 0,
+      "answer": "I found material that looks relevant, but I couldn't verify that the specific rule, clause or figure I'd need to quote is actually in the standards documents I have available — so I won't guess at it. Please check with your certifier, or ask me something more specific and I'll search again."
+    },
+    {
+      "id": "au_syn_0101",
+      "kind": "single",
+      "topic": "livestock",
+      "expected": "answer",
+      "scored_turn": 0,
+      "answer": "Not covered — The provided context does not contain specific quarantine or conversion rules for steers purchased from a conventional property to be sold as organic. The closest related guidance is found in the context, but it does not address the scenario of buying steers from a conventional propert"
+    },
+    {
+      "id": "au_syn_0049",
+      "kind": "single",
+      "topic": "buffer_zones_drift",
+      "expected": "clarify",
+      "scored_turn": 0,
+      "answer": "Clause 4.7.19 — Buffer zone widths and lengths shall be determined on a case-by-case basis and shall be accompanied by on-farm risk management by the certified operator. As a guide, buffer zones should be no less than 15 metres in the case of intensive cropping or broadacre cropping activities."
+    },
+    {
+      "id": "au_syn_0069",
+      "kind": "single",
+      "topic": "inputs",
+      "expected": "clarify",
+      "scored_turn": 0,
+      "answer": "Clause 1 — Neem extract R is listed under Botanical pesticides with restrictions."
+    },
+    {
+      "id": "au_syn_0326",
+      "kind": "single",
+      "topic": "conversational",
+      "expected": "conversational",
+      "scored_turn": 0,
+      "answer": "Not covered — The context does not contain information about whether a farm can be certified by an individual. The standards describe the certification process and requirements, but do not address self-certification. For specific guidance on your situation, you should double-check with your certifie"
+    },
+    {
+      "id": "syn_mt_002",
+      "kind": "multi",
+      "topic": "certification_process",
+      "expected": "answer",
+      "scored_turn": 1,
+      "answer": "Not covered — I don't have information about the full certification process for a mixed vegetable farm near Werribee in the provided context. I can only share what's explicitly stated in the excerpts. Would you like me to look at any specific clauses from the standards listed?"
+    },
+    {
+      "id": "syn_mt_016",
+      "kind": "multi",
+      "topic": "buffer_zones_drift",
+      "expected": "answer",
+      "scored_turn": 2,
+      "answer": "Not covered — I don't see any information about what to do if drift occurs in the provided context. For your specific situation, I'd suggest reaching out to your certifier for guidance."
+    },
+    {
+      "id": "syn_mt_017",
+      "kind": "multi",
+      "topic": "records_traceability",
+      "expected": "answer",
+      "scored_turn": 2,
+      "answer": "Hi there! 👋 That's a great question — keeping things in order for your organic certification is important. Can I help you with anything else related to organic or biodynamic certification? 🌱"
+    },
+    {
+      "id": "syn_mt_018",
+      "kind": "multi",
+      "topic": "transition_conversion",
+      "expected": "answer",
+      "scored_turn": 2,
+      "answer": "Not covered — The provided context does not address who decides whether a product may be labelled as \"in conversion.\" The closest related guidance is in clause 5.6.1 and 5.6.2 of the National Standard (Edition 3.8), which outline the conditions for labelling produce as in-conversion, including that "
+    }
+  ],
+  "partials": [
+    {
+      "id": "syn_mt_003",
+      "topic": "transition_conversion"
+    },
+    {
+      "id": "syn_mt_016",
+      "topic": "buffer_zones_drift"
+    },
+    {
+      "id": "syn_mt_017",
+      "topic": "records_traceability"
+    },
+    {
+      "id": "syn_mt_018",
+      "topic": "transition_conversion"
+    }
+  ]
+}

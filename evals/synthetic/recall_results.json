@@ -1,0 +1,189 @@
+{
+  "n": 20,
+  "baseline@5": 16,
+  "baseline@10": 18,
+  "current@5": 19,
+  "current@10": 20,
+  "items": [
+    {
+      "id": "au_syn_0001",
+      "topic": "certification_process",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "I've just taken over the family orchard near Griffith and want to get certified \u2014 what are the first steps I should take with a certifier?"
+    },
+    {
+      "id": "au_syn_0021",
+      "topic": "transition_conversion",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We've just bought a block that's been cropped conventionally for years \u2014 how do we work out the land history for transition?"
+    },
+    {
+      "id": "au_syn_0041",
+      "topic": "buffer_zones_drift",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "My neighbour sprayed glyphosate on a windy day and it drifted onto my certified paddock \u2014 what should I do? spray drift contamination records notify certifier"
+    },
+    {
+      "id": "au_syn_0061",
+      "topic": "inputs",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "Is copper allowed in organic production, and are there limits on how much I can apply?"
+    },
+    {
+      "id": "au_syn_0081",
+      "topic": "compost_manure",
+      "baseline@5": false,
+      "baseline@10": false,
+      "current@5": false,
+      "current@10": true,
+      "current_query": "We're spreading composted cattle manure on a paddock that will go into broccoli in six weeks. What should we be able to show the certifier about the compost and the application? composted manure application records"
+    },
+    {
+      "id": "au_syn_0101",
+      "topic": "livestock",
+      "baseline@5": false,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We're buying 30 steers from a conventional property to finish on our certified pasture. What quarantine and conversion rules apply before they can be sold as organic? introduced stock quarantine conversion period"
+    },
+    {
+      "id": "au_syn_0121",
+      "topic": "poultry",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We're setting up a mobile laying hen operation and want to run 2,000 birds on pasture. What range area and housing rules should we design for?"
+    },
+    {
+      "id": "au_syn_0141",
+      "topic": "crops_seeds",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We're planting 40 hectares of wheat and can't get enough organic seed. What approval and documentation do we need before we plant conventional seed?"
+    },
+    {
+      "id": "au_syn_0161",
+      "topic": "pest_disease",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We've had clubroot through our brassica block for two seasons now and the certifier wants a plan before we replant. What disease-management options do we actually have under the standard?"
+    },
+    {
+      "id": "au_syn_0181",
+      "topic": "soil_fertility",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We can get poultry litter cheap from a conventional broiler shed down the road. What has to happen to it before it goes on our certified paddocks?"
+    },
+    {
+      "id": "au_syn_0201",
+      "topic": "records_traceability",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "The auditor is coming in three weeks and I've never been through this before. What records do I actually need to have sitting on the table?"
+    },
+    {
+      "id": "au_syn_0221",
+      "topic": "labelling_marketing",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We're moving our farm shop online. What has to appear on each product page for the certified items so the listings stay compliant?"
+    },
+    {
+      "id": "au_syn_0241",
+      "topic": "audit_inspection",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We run a broadacre cropping operation near Parkes and our annual audit is next month. What records should we have ready to show the auditor?"
+    },
+    {
+      "id": "au_syn_0261",
+      "topic": "export_import",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We're sending a container of organic chickpeas to Rotterdam. What extra requirements apply under ACO's EU program?"
+    },
+    {
+      "id": "au_syn_0049",
+      "topic": "buffer_zones_drift",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "Is a 10-metre buffer enough?"
+    },
+    {
+      "id": "au_syn_0069",
+      "topic": "inputs",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "Is neem allowed?"
+    },
+    {
+      "id": "syn_mt_001",
+      "topic": "buffer_zones_drift",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "I've got a small avocado orchard on the NSW north coast and the neighbour's cane farm gets sprayed. How wide does my buffer zone need to be, and does it matter what he's spraying? spray drift contamination records notify certifier"
+    },
+    {
+      "id": "syn_mt_003",
+      "topic": "transition_conversion",
+      "baseline@5": true,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "We've got 40 hectares near Dubbo, half lucerne and half wheat. How long does the transition to organic take before we can be certified?"
+    },
+    {
+      "id": "syn_mt_016",
+      "topic": "buffer_zones_drift",
+      "baseline@5": false,
+      "baseline@10": false,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "And if it does drift onto my crop, what do I have to do about it? What if he sprays again next week, does that reset anything or do I have to start again? spray drift contamination records notify certifier"
+    },
+    {
+      "id": "syn_mt_017",
+      "topic": "records_traceability",
+      "baseline@5": false,
+      "baseline@10": true,
+      "current@5": true,
+      "current@10": true,
+      "current_query": "What about the stuff I sell at the farmers market, do I need receipts for that too? Do digital photos of harvest bins and delivery dockets count, or does it have to be paper?"
+    }
+  ]
+}
