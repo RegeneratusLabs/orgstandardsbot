@@ -1,7 +1,17 @@
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.6
-chromadb>=0.5.23
-sentence-transformers>=3.0.1
+# <0.6: chromadb 0.6/1.x moved index writes to async consumer threads whose
+# sqlite open fails in sandboxed/Landlock environments (silent metadata/index
+# loss with "unable to open database file"); 0.5.x is fully synchronous.
+chromadb>=0.5.23,<0.6
+# MiniCPM-Embedding-Light remote code imports is_torch_fx_available, removed
+# in transformers >= 4.52; ST 6.x needs transformers 5.x. Pin this known-good pair.
+sentence-transformers>=3.0.1,<6.0
+transformers<4.52
+# MiniCPM-Embedding-Light ships a Llama slow tokenizer; the fast conversion
+# needs sentencepiece (missing here breaks first model load with minicpm).
+sentencepiece>=0.2.0
+protobuf>=4.0.0
 pypdf2>=3.0.1
 pdfplumber>=0.11.4
 httpx>=0.27.2

@@ -72,6 +72,25 @@ THINKING_ENABLED = os.getenv("THINKING_ENABLED", "false").lower() == "true"
 # force = always send | off = never send
 THINKING_PARAM_MODE = os.getenv("THINKING_PARAM", "auto").lower()
 
+# Explicit provider override. Set this to "local" for a LAN-hosted Ollama:
+# hostname inference only recognises localhost/127.0.0.1, so a LAN host would
+# otherwise look like a generic OpenAI-compatible server and thinking would be
+# left on. Empty = infer from the base URL (backwards compatible).
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "").strip().lower()
+LLM_LOCAL = os.getenv("LLM_LOCAL", "").lower() in {"1", "true", "yes", "on"}
+
+# Ollama 0.40.16 honours `reasoning_effort: "none"` on its OpenAI endpoint;
+# a top-level `think: false` is ignored there. Only sent for local providers.
+# none/off = disable thinking; low/medium/high = explicit effort; auto = don't send.
+LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "none").strip().lower()
+
+# Small-output latch: start at 2048 max_tokens and only enable the smaller
+# compliance/conversational budgets after N consecutive responses with zero
+# reasoning chars on the deployed Ollama. A non-empty observation reverts it.
+LLM_REASONING_CLEAN_STREAK = int(os.getenv("LLM_REASONING_CLEAN_STREAK", "5"))
+LLM_SMALL_OUTPUT_TOKENS = int(os.getenv("LLM_SMALL_OUTPUT_TOKENS", "512"))
+LLM_CONVERSATIONAL_MAX_TOKENS = int(os.getenv("LLM_CONVERSATIONAL_MAX_TOKENS", "256"))
+
 # Server
 HOST = os.getenv("HOST", "0.0.0.0")
 PORT = int(os.getenv("PORT", "8080"))

@@ -186,9 +186,21 @@ def _split_clauses(text: str, offset: int, max_chars: int = 900) -> List[tuple]:
     markers: List[tuple] = []
     for pattern in _CLAUSE_PATTERNS:
         for match in pattern.finditer(text):
+            # "Table 4.7.2 Buffer widths" is a table label, not a citable
+            # clause. Treating it as one steals the real clause from the row
+            # below and is how table chunks lose their section context.
+            prefix = text[max(0, match.start() - 16):match.start()].lower()
+            if re.search(r"(?:table|figure|chart|appendix|annex)\s+$", prefix):
+                continue
             markers.append((match.start(), match.group(1)))
     if not markers:
-        return [(None, offset, offset + len(text))]
+        # No clause numbers detected: still split at sentence boundaries so the
+        # caller packs several in-budget chunks instead of one whole-page chunk
+        # (which diluted the embedding and destroyed citation granularity).
+        return [
+            (None, offset + s, offset + e)
+            for s, e in _split_oversized(len(text), text, max_chars)
+        ]
     markers.sort(key=lambda item: item[0])
 
     pieces: List[tuple] = []
@@ -267,11 +279,14 @@ def _pack(pieces: List[tuple], text: str, offset: int, max_chars: int) -> List[t
 
         if (end - current_start) > max_chars:
             flush()
-            # Reset to None (not to an empty span): the next piece must *start*
-            # a new chunk. Pointing current_start at the current piece's start
-            # would make the following iteration see a full-size span again and
-            # flush an empty chunk, silently dropping that piece.
-            current_start = current_end = None
+            # The piece that breached the budget must *start* the next chunk.
+            # (The previous code reset to None, which silently discarded this
+            # piece — losing any clause that landed on a packing boundary.)
+            # Starting at this piece is safe: the next iteration re-checks
+            # `end - current_start` against the fresh span, so no piece is
+            # ever dropped and no empty chunk can be flushed.
+            current_start, current_end = start, end
+            current_clauses = [clause] if clause else []
         else:
             current_end = end
             if clause:
@@ -323,8 +338,10 @@ def chunk_structured(
 
     # A document with no detectable structure still needs to be chunked.
     if not chunks:
+        # _split_clauses sentence-splits when no markers exist, so even the
+        # fallback respects max_chars rather than emitting one giant chunk.
         for body, start, end, clauses in _pack(
-            [(None, 0, len(text))], text, 0, max_chars
+            _split_clauses(text, 0, max_chars), text, 0, max_chars
         ):
             if len(body) >= min_chars:
                 chunks.append(Chunk(text=body, clause_numbers=clauses,

@@ -8,9 +8,9 @@
       "id": "national",
       "name": "National Standard for Organic and Bio-Dynamic Produce",
       "edition": "Edition 3.8",
-      "url": "https://www.agriculture.gov.au/organic-biodynamic/standards",
+      "url": "https://aco.net.au/storage/2025/01/national-standard-edition-3.8-Effective-1-Jan-2023-1.pdf",
       "local_path": "national/national-standard-edition-3.8.pdf",
-      "sha256": "b813e08306a51bf18633e127e93699a93d26e13fae9980671dcc6c87a299dc7b",
+      "sha256": "a3da908bbdf23e67d764b7706b3c1e5fe7246b6df9892f669553a56b10e6e15c",
       "status": "active",
       "effective_date": "2021-10-01",
       "license": "CC-BY-4.0 (Commonwealth of Australia)",
@@ -21,8 +21,6 @@
       "name": "National Standard for Organic and Bio-Dynamic Produce",
       "edition": "Edition 3.7",
       "url": "https://www.agriculture.gov.au/organic-biodynamic/standards",
-      "local_path": "national/national-standard-edition.pdf",
-      "sha256": "fb924b1a8368dd5af2b10df90c26186e4028774148c7b1cadb0d97e2519ce53d",
       "status": "superseded",
       "license": "CC-BY-4.0 (Commonwealth of Australia)",
       "redistribute": true
@@ -41,13 +39,14 @@
     {
       "id": "nasaa",
       "name": "NASAA Organic & Biodynamic Standard",
-      "edition": "2016",
-      "url": "https://nasaaorganic.org.au/certification/standards/",
-      "local_path": "nasaa/NASAA-Organic-Standard-2016.pdf",
-      "sha256": "8c3bceedd1ff4e9b9105ab0d7b42f95906e710ef7db28755a5c4e21ba3ec1bb4",
+      "edition": "February 2016",
+      "url": "https://nasaaorganic.org.au/wp-content/uploads/2025/07/NASAA-Organic-Standard-Feb-2016.pdf",
       "status": "active",
-      "license": "Unconfirmed — treat as all rights reserved",
-      "redistribute": false
+      "license": "All rights reserved (NASAA)",
+      "redistribute": false,
+      "local_path": "nasaa/nasaa-organic-standard-2016.pdf",
+      "sha256": "8c3bceedd1ff4e9b9105ab0d7b42f95906e710ef7db28755a5c4e21ba3ec1bb4",
+      "effective_date": "2016-02-01"
     }
   ]
 }

@@ -2,6 +2,7 @@ import hashlib
 import logging
 import re
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 import pdfplumber
@@ -233,6 +234,14 @@ class DocumentLoader:
         """
         chunks: List[Dict[str, Any]] = []
 
+        # Page-local chunking loses a heading that fell on the previous page
+        # (the copper table-row case). Carry the last section/clause forward;
+        # clear the clause when a new section starts so a table row cannot
+        # inherit a clause from an unrelated section.
+        carry_section: Optional[str] = None
+        carry_title: Optional[str] = None
+        carry_clause: Optional[str] = None
+
         for page in pages:
             page_text = page["text"]
             page_num = page["page_number"]
@@ -240,17 +249,41 @@ class DocumentLoader:
                 continue
 
             for chunk in chunk_structured(page_text, max_chars=max_chars, min_chars=min_chars):
+                starts_new_section = bool(chunk.section_number) and chunk.section_number != carry_section
+                section = chunk.section_number or carry_section
+                title = chunk.section_title or carry_title
+                if chunk.clause_numbers:
+                    clauses = list(chunk.clause_numbers)
+                elif starts_new_section:
+                    clauses = []
+                else:
+                    clauses = [carry_clause] if carry_clause else []
+
+                effective = replace(
+                    chunk,
+                    section_number=section,
+                    section_title=title,
+                    clause_numbers=clauses,
+                )
                 chunks.append(
                     {
-                        "text": chunk.embed_text,
+                        "text": effective.embed_text,
                         "page_number": page_num,
                         "char_start": chunk.char_start,
                         "char_end": chunk.char_end,
-                        "section_number": chunk.section_number,
-                        "section_title": chunk.section_title,
-                        "clause_numbers": chunk.clause_numbers,
+                        "section_number": section,
+                        "section_title": title,
+                        "clause_numbers": clauses,
                     }
                 )
+
+                if chunk.section_number:
+                    carry_section = chunk.section_number
+                    carry_title = chunk.section_title
+                    if starts_new_section:
+                        carry_clause = None
+                if chunk.clause_numbers:
+                    carry_clause = chunk.clause_numbers[-1]
 
         return chunks
 

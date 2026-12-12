@@ -13,7 +13,41 @@ export default function ChatPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState<SystemStatus | null>(null);
   const [country, setCountry] = useState<string>('au');
+  const [copied, setCopied] = useState<{ id: string; ok: boolean } | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const copyAnswer = async (id: string, text: string) => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // Clipboard API needs a secure context / user activation; fall back.
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+    }
+    setCopied({ id, ok });
+    window.setTimeout(() => setCopied((cur) => (cur?.id === id ? null : cur)), 2000);
+  };
+
+  const startNewChat = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setMessages([]);
+    setInput('');
+    setIsLoading(false);
+  };
 
   useEffect(() => {
     fetch(`${API_BASE}/api/status`)
@@ -64,10 +98,13 @@ export default function ChatPage() {
     setIsLoading(true);
 
     try {
+      const controller = new AbortController();
+      abortRef.current = controller;
       const res = await fetch(`${API_BASE}/api/query/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: userMsg.content, top_k: 5, country, history }),
+        signal: controller.signal,
       });
       if (!res.ok) throw new Error('Failed to query');
 
@@ -114,6 +151,7 @@ export default function ChatPage() {
         }
       }
     } catch (error) {
+      if ((error as Error)?.name === 'AbortError') return; // user started a new chat
       setMessages(prev =>
         prev.map(m =>
           m.id === msgId
@@ -135,6 +173,15 @@ export default function ChatPage() {
             <span className="text-2xl">🌱</span>
             <h1 className="text-lg font-bold text-gray-800">OrgStandardsBot</h1>
             <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded">Open Source</span>
+            {messages.length > 0 && (
+              <button
+                onClick={startNewChat}
+                className="ml-2 px-3 py-1 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 hover:border-green-300 transition"
+                title="Clear this conversation and start fresh"
+              >
+                + New chat
+              </button>
+            )}
           </div>
           {status && (
             <div className="flex items-center gap-4 text-sm">
@@ -240,6 +287,26 @@ export default function ChatPage() {
                           </span>
                         </div>
                       ))}
+                    </div>
+                  )}
+                  {/* Copy */}
+                  {msg.role === 'assistant' && msg.content && (
+                    <div className="mt-1 flex justify-end">
+                      <button
+                        onClick={() => copyAnswer(msg.id, msg.content)}
+                        className={`text-xs px-2 py-1 rounded transition select-none ${
+                          copied?.id === msg.id && !copied.ok
+                            ? 'text-amber-600 bg-amber-50'
+                            : 'text-gray-400 hover:text-green-700 hover:bg-green-50'
+                        }`}
+                        title="Copy this answer to the clipboard"
+                      >
+                        {copied?.id === msg.id
+                          ? copied.ok
+                            ? '✓ Copied'
+                            : 'Select the text and copy'
+                          : '⧉ Copy'}
+                      </button>
                     </div>
                   )}
                 </div>

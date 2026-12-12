@@ -133,6 +133,83 @@ class TestFallback:
         assert chunks == []
 
 
+class TestNoDataLossAtPackingBoundaries:
+    """Regression: _pack used to discard the piece that crossed max_chars, so
+    any clause landing on a packing boundary silently vanished from the index."""
+
+    def test_clause_on_flush_boundary_survives(self):
+        clause_2_body = "Bravo rule. " * 40  # ~594 chars, lands on the boundary
+        alpha = "1.1 Alpha rule. " * 30  # ~570 chars
+        charlie = "1.3 Charlie rule. " * 30  # ~570 chars
+        text = "1.9 ALPHA SECTION\n" + alpha + f"1.2 {clause_2_body}" + charlie
+        chunks = chunk_structured(text, max_chars=900)
+        joined = "\n".join(c.text for c in chunks)
+        assert "Bravo rule" in joined, "clause 1.2 must not be dropped at the packing boundary"
+        assert "Alpha rule" in joined
+        assert "Charlie rule" in joined
+        all_clauses = {c for ch in chunks for c in ch.clause_numbers}
+        assert {"1.1", "1.2", "1.3"} <= all_clauses
+
+    def test_no_clause_is_ever_dropped(self):
+        text = "\n".join(f"2.{i} Rule number {i}. " + ("Detail. " * 90) for i in range(1, 40))
+        chunks = chunk_structured(text, max_chars=900)
+        joined = "\n".join(c.text for c in chunks)
+        for i in range(1, 40):
+            assert f"Rule number {i}." in joined, f"clause 2.{i} was dropped"
+
+
+class TestCrossPageHeadings:
+    """A table row on a page whose heading fell on the previous page must
+    inherit that heading; otherwise the reader has no citable clause and
+    invents one (the copper 5.7.19 failure)."""
+
+    def _loader(self):
+        from app.data.loader import DocumentLoader
+        from pathlib import Path
+        return DocumentLoader(Path("/tmp"), country="uk", generate_html=False)
+
+    def test_table_row_inherits_previous_page_clause(self):
+        pages = [
+            {"page_number": 1, "text": "4.7 INPUT APPROVALS\n4.7.19 Buffer zones for broadacre cropping are 15 metres."},
+            {"page_number": 2, "text": "Table 4.7.2 Buffer widths\nBroadacre cropping: 15 metres."},
+        ]
+        chunks = self._loader().chunk_pages_structurally(pages)
+        page2 = [c for c in chunks if c["page_number"] == 2]
+        assert page2
+        assert any("4.7.19" in c["text"] for c in page2)
+        assert any(c["clause_numbers"] == ["4.7.19"] for c in page2)
+
+    def test_new_section_does_not_inherit_the_old_clause(self):
+        pages = [
+            {"page_number": 1, "text": "4.7 INPUT APPROVALS\n4.7.19 Buffer zones are 15 metres."},
+            {"page_number": 2, "text": "5.1 RECORDS\nOperators must keep records for 5 years."},
+        ]
+        chunks = self._loader().chunk_pages_structurally(pages)
+        page2 = [c for c in chunks if c["page_number"] == 2]
+        assert page2
+        assert all("4.7.19" not in c["text"] for c in page2)
+
+
+class TestFallbackRespectsBudget:
+    """Regression: structureless text used to become one whole-page chunk of
+    arbitrary size, regardless of max_chars."""
+
+    def test_unstructured_text_is_split_within_budget(self):
+        text = " ".join(f"Sentence {i} with some content about organic standards." for i in range(120))
+        chunks = chunk_structured(text, max_chars=900)
+        assert len(chunks) > 1, "a 6k-char unstructured page must not be one chunk"
+        assert all(len(c.text) <= 900 for c in chunks)
+        joined = " ".join(c.text for c in chunks)
+        assert "Sentence 0" in joined and "Sentence 119" in joined
+
+    def test_no_sentence_content_lost_in_fallback(self):
+        text = " ".join(f"Item {i} " + ("word " * 60) for i in range(20))
+        chunks = chunk_structured(text, max_chars=400)
+        joined = " ".join(c.text for c in chunks)
+        for i in range(20):
+            assert f"Item {i} " in joined, f"fallback lost Item {i}"
+
+
 class TestRunningHeaderStripping:
     """Regulation PDFs repeat a header on every page; it must not become chunk text."""
 

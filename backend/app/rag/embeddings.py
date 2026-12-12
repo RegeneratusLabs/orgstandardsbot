@@ -29,7 +29,13 @@ class EmbeddingService:
             trust_remote_code=True,
             model_kwargs=model_kwargs,
         )
-        self.dimension = self.model.get_embedding_dimension()
+        # sentence-transformers renamed get_sentence_embedding_dimension to
+        # get_embedding_dimension in 6.x; the MiniCPM remote code forces us
+        # onto transformers <4.52, which caps ST at 5.x. Support both.
+        get_dim = getattr(
+            self.model, "get_embedding_dimension", None
+        ) or self.model.get_sentence_embedding_dimension
+        self.dimension = get_dim()
         self.family = EMBEDDING_FAMILY
         logger.info("Embedding model loaded: %s (family=%s, dim=%d)", model_name, self.family, self.dimension)
 

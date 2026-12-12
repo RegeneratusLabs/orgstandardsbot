@@ -69,8 +69,19 @@ stress_report*.json
 # Local HF model cache (workspace-persistent; never commit)
 .hf_cache/
 
+# Local runtime stack (user-space ollama, its models, service logs, npm cache)
+.local/
+.npm-cache/
+
 # Generated eval output dumps (regenerable — root-level scratch)
 /eval_retrieval_minicpm.txt
 /replay_results.txt
 /urea_test_result.txt
 /judge_probe_out.txt
+
+# Raw eval data containing verbatim standards excerpts. ACO/NASAA are
+# redistribute=false in data/au/manifest.json; keep generated gold/answer
+# dumps local. Scripts, reports and synthetic question schemas remain tracked.
+/evals/synthetic/*.jsonl
+/evals/synthetic/*.json
+/evals/synthetic/*.csv

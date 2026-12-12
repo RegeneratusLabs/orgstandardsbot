@@ -58,6 +58,39 @@ class VectorStore:
             },
         )
 
+    def search_keyword(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
+        """Literal keyword fallback for acronyms/glossary terms that dense+BM25 miss.
+
+        This is intentionally a last resort and returns low scores; the normal
+        hybrid search still runs first. Candidates are ranked by how many
+        distinct query terms they contain, so a rare term is not buried by the
+        first five common words.
+        """
+        import re as _re
+        stop = {"what", "does", "stand", "for", "the", "and", "with", "from",
+                "that", "this", "have", "into", "about", "when", "where", "which",
+                "how", "why", "can", "could", "should", "would", "organic",
+                "crops", "livestock", "provided", "protect", "help", "reduce",
+                "must", "shall", "need", "used", "use", "using"}
+        terms = []
+        for word in _re.findall(r"[A-Za-z][A-Za-z0-9-]{3,}", query or ""):
+            if word.lower() not in stop and word not in terms:
+                terms.append(word)
+        candidates = {}
+        for term in terms[:20]:
+            for variant in (term, term.upper(), term.capitalize()):
+                try:
+                    got = self.collection.get(where_document={"$contains": variant}, limit=top_k)
+                except Exception:
+                    continue
+                for doc, meta in zip(got.get("documents") or [], got.get("metadatas") or []):
+                    meta = meta or {}
+                    key = (meta.get("source"), meta.get("page_number"), meta.get("clause_numbers"), doc[:80])
+                    entry = candidates.setdefault(key, {"content": doc, "metadata": meta, "hits": 0})
+                    entry["hits"] += 1
+        ranked = sorted(candidates.values(), key=lambda x: (-x["hits"], -(x["metadata"].get("clause_numbers") or "").count(".")))
+        return [{"content": x["content"], "metadata": x["metadata"], "score": 0.45} for x in ranked[:top_k]]
+
     def add_documents(
         self,
         documents: List[str],
@@ -135,8 +168,12 @@ class VectorStore:
         return self._hybrid.search(query, top_k=top_k, pool=pool)
 
     def get_document_count(self) -> int:
-        """Get total number of documents in the store"""
-        return self.collection.count()
+        """Get total number of documents in the store.
+
+        `Collection.count()` can lag or report a partial state after a batch
+        write in the local Chroma build; counting IDs is slower but accurate.
+        """
+        return len(self.collection.get(include=[])["ids"])
 
     def clear(self):
         """Clear all documents from the store"""

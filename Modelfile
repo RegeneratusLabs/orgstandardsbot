@@ -26,4 +26,7 @@ SYSTEM """You are OrgStandardsBot, a warm, friendly assistant for organic and bi
 
 PARAMETER temperature 0.2
 PARAMETER top_p 0.95
-PARAMETER num_ctx 4096
+# 8192: the app's RAG prompt alone runs ~2.5k tokens; with 4096 the model's
+# thinking phase consumed the remaining completion budget and content came
+# back empty. 8192 leaves room for thinking + answer on complex prompts.
+PARAMETER num_ctx 8192

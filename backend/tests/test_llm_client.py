@@ -138,3 +138,70 @@ def test_health_true_for_local_provider_without_key():
     client.api_key = ""
     assert client.provider == "local"
     assert asyncio.run(client.check_health()) is True
+
+
+def test_local_provider_sends_reasoning_effort_none(monkeypatch):
+    monkeypatch.setattr(llm_mod, "LLM_REASONING_EFFORT", "none")
+    client = make_client(lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]}),
+                         base_url="http://127.0.0.1:11434/v1")
+    assert client.provider == "local"
+    assert client._get_reasoning_param() == {"reasoning_effort": "none"}
+
+
+def test_hosted_provider_does_not_send_reasoning_effort(monkeypatch):
+    monkeypatch.setattr(llm_mod, "LLM_REASONING_EFFORT", "none")
+    client = make_client(lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]}))
+    assert client._get_reasoning_param() == {}
+
+
+def test_local_budget_latch_waits_for_clean_responses(monkeypatch):
+    monkeypatch.setattr(llm_mod, "LLM_REASONING_CLEAN_STREAK", 2)
+    client = make_client(lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]}),
+                         base_url="http://127.0.0.1:11434/v1")
+    assert client._effective_max_tokens(512) == llm_mod.DEFAULT_MAX_TOKENS   # not latched yet
+    client._observe_reasoning("")
+    client._observe_reasoning("")
+    assert client._effective_max_tokens(512) == 512    # two clean responses
+    client._observe_reasoning("still thinking")
+    assert client._effective_max_tokens(512) == 2048   # immediate revert
+
+
+def test_stream_sends_reasoning_effort(monkeypatch):
+    seen = {}
+
+    def handler(request):
+        import json as _json
+        seen.update(_json.loads(request.read()))
+        return httpx.Response(200, text="data: [DONE]\n\n")
+
+    monkeypatch.setattr(llm_mod, "LLM_REASONING_EFFORT", "none")
+    client = make_client(handler, base_url="http://127.0.0.1:11434/v1")
+    asyncio.run(_collect_stream(client))
+    assert seen["reasoning_effort"] == "none"
+
+
+def test_reasoning_effort_is_in_the_payload(monkeypatch):
+    seen = {}
+
+    def handler(request):
+        import json as _json
+        seen.update(_json.loads(request.read()))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]})
+
+    monkeypatch.setattr(llm_mod, "LLM_REASONING_EFFORT", "none")
+    client = make_client(handler, base_url="http://127.0.0.1:11434/v1")
+    asyncio.run(client.generate("q"))
+    assert seen["reasoning_effort"] == "none"
+
+
+def test_explicit_provider_local_for_lan_host(monkeypatch):
+    """A LAN-hosted Ollama is not localhost; the explicit flag must win."""
+    monkeypatch.setattr(llm_mod, "LLM_PROVIDER", "local")
+    monkeypatch.setattr(llm_mod, "LLM_BASE_URL", "http://192.168.1.50:11434/v1")
+    monkeypatch.setattr(llm_mod, "LLM_REASONING_EFFORT", "none")
+    client = LLMClient()
+    try:
+        assert client.provider == "local"
+        assert client._get_reasoning_param() == {"reasoning_effort": "none"}
+    finally:
+        asyncio.run(client.client.aclose())
