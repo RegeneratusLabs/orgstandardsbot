@@ -172,6 +172,7 @@ export default function ChatPage() {
           <div className="flex items-center gap-3">
             <span className="text-2xl">🌱</span>
             <h1 className="text-lg font-bold text-gray-800">OrgStandardsBot</h1>
+            <span className="text-xs font-medium text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded">MiniCPM</span>
             <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded">Open Source</span>
             {messages.length > 0 && (
               <button

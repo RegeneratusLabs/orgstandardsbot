@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OrgStandardsBot — Organic Certification Q&A",
-  description: "AI-powered Q&A for organic and biodynamic certification standards",
+  title: "OrgStandardsBot × MiniCPM — Organic Certification Q&A",
+  description: "Local-first organic certification Q&A powered by OpenBMB MiniCPM5 and MiniCPM-Embedding-Light",
 };
 
 export default function RootLayout({

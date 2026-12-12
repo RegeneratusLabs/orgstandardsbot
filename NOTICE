@@ -1,0 +1,26 @@
+OrgStandardsBot
+Copyright (c) 2026 OrgStandardsBot
+
+This product uses the following OpenBMB models:
+
+  MiniCPM5-1B
+  Copyright OpenBMB
+  Licensed under the Apache License, Version 2.0
+  https://huggingface.co/openbmb/MiniCPM5-1B
+
+  MiniCPM5-2B (optional reader)
+  Copyright OpenBMB
+  Licensed under the Apache License, Version 2.0
+  https://huggingface.co/openbmb/MiniCPM5-2B
+
+  MiniCPM-Embedding-Light (retrieval)
+  Copyright OpenBMB
+  See the upstream model card for its licence:
+  https://huggingface.co/openbmb/MiniCPM-Embedding-Light
+
+The model weights are not included in this repository and are not modified by it.
+The application code is licensed under the MIT License; see LICENSE.
+
+Australian organic standards documents are the copyright of their issuing bodies
+and are included only where the manifest records redistribution permission or a
+compatible licence. See data/au/PERMISSIONS.md.

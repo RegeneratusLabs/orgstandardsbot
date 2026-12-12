@@ -1,8 +1,29 @@
-# OrgStandardsBot 🌱
+# OrgStandardsBot × OpenBMB MiniCPM 🌱
 
-**Open-source AI Q&A for Australian organic and biodynamic certification.**
+[![OpenBMB MiniCPM](https://img.shields.io/badge/OpenBMB-MiniCPM5-2ea44f)](https://github.com/OpenBMB/MiniCPM)
+[![Model license: Apache-2.0](https://img.shields.io/badge/model%20license-Apache--2.0-blue)](https://huggingface.co/openbmb/MiniCPM5-1B)
+[![Code license: MIT](https://img.shields.io/badge/code%20license-MIT-yellow)](LICENSE)
+[![Local-first](https://img.shields.io/badge/runtime-local--first-2ea44f)](#openbmb-stack-the-default-runtime)
 
-Ask questions about organic farming standards, input approvals, buffer zones, record-keeping, and certification requirements — and get answers grounded in the actual standards documents via RAG (Retrieval-Augmented Generation). The AI searches NASAA, ACO, and National Standard PDFs for relevant excerpts before answering, with source citations.
+**A local-first organic certification assistant built on OpenBMB MiniCPM.**
+
+OrgStandardsBot is the compliance layer: Australian organic standards, clause-aware
+chunking, hybrid retrieval, citation verification, refusal behaviour and the chat UI.
+OpenBMB MiniCPM is the local intelligence layer: MiniCPM5-1B (default reader),
+MiniCPM5-2B (stronger local option) and MiniCPM-Embedding-Light (retrieval).
+The result is a small, self-hostable assistant that answers from the actual
+NASAA, ACO and National Standard documents — with citations, not vibes.
+
+| Layer | What it does |
+|---|---|
+| **MiniCPM5-1B / 2B** | Reads the retrieved clause and writes the answer. Stock model; no fine-tune required. |
+| **MiniCPM-Embedding-Light** | Embeds questions and standards chunks for dense retrieval (1024-dim). |
+| **OrgStandardsBot** | Standards corpus, clause-aware ingestion, dense+BM25 retrieval, citation gate, refusal path, UI and API. |
+| **UltraRAG** | Optional OpenBMB-native pipeline expressing the same retrieval flow. |
+
+Read the model card and deployment notes in [MINICPM.md](MINICPM.md). MiniCPM is
+Apache-2.0; the application code is MIT; standards documents keep their own
+licences (see [Data licensing](#data-licensing)).
 
 ## Quick Start
 
@@ -10,7 +31,8 @@ Ask questions about organic farming standards, input approvals, buffer zones, re
 
 - Python 3.10+
 - Node.js 18+
-- An API key for any OpenAI-compatible LLM provider
+- Ollama for the default local MiniCPM reader — **no hosted API key required**
+- Optional: any OpenAI-compatible provider if you want to swap the reader for evaluation
 
 ### 1. Clone and configure
 
@@ -18,10 +40,17 @@ Ask questions about organic farming standards, input approvals, buffer zones, re
 git clone https://github.com/RegeneratusLabs/orgstandardsbot
 cd orgstandardsbot/backend
 cp .env.example .env
-# Edit .env and set your LLM_API_KEY, LLM_BASE_URL, and LLM_MODEL
+# The committed example defaults to the local OpenBMB stack.
 ```
 
-**Supported providers** — any OpenAI-compatible API:
+**Default local reader — pull MiniCPM5-1B and build the Ollama model:**
+
+```bash
+ollama pull hf.co/openbmb/MiniCPM5-1B-GGUF
+ollama create orgstandardsbot -f ../Modelfile
+```
+
+**Optional hosted readers** — any OpenAI-compatible API:
 
 | Provider | Base URL | Model example |
 |----------|----------|---------------|
@@ -32,12 +61,13 @@ cp .env.example .env
 | Ollama (local, free) | `http://localhost:11434/v1` | `qwen2.5:0.5b` |
 | LM Studio (local) | `http://localhost:1234/v1` | `local-model` |
 
-> **Local testing without an API key:** `ollama pull qwen2.5:0.5b`, set `LLM_BASE_URL=http://localhost:11434/v1` and `LLM_MODEL=qwen2.5:0.5b` — see [SETUP.md](SETUP.md) for tested quality expectations.
+> **No hosted key:** the default is MiniCPM5-1B through Ollama. If you want a smaller test model, pull any Ollama model and set `LLM_MODEL`; quality will differ. See [SETUP.md](SETUP.md).
 
 ### 2. Install backend
 
 ```bash
 pip install -r requirements.txt
+cd ..
 ```
 
 ### 3. Download standards documents
@@ -260,16 +290,19 @@ OrgStandardsBot/
 
 ## License
 
-MIT for the code — see [LICENSE](LICENSE). Standards documents remain the
-copyright of their issuing bodies; each manifest source declares its
-`license` and whether this deployment may redistribute full copies
-(`redistribute`). Sources that don't permit redistribution (e.g. the ACO
-standard) are used for retrieval and citation only — the full-copy
-endpoints return 403. See [SECURITY.md](SECURITY.md) and the per-source
-flags in `data/*/manifest.json`.
+- **Application code:** MIT — see [LICENSE](LICENSE).
+- **MiniCPM5-1B / MiniCPM5-2B:** Apache-2.0; upstream attribution and links are
+  in [NOTICE](NOTICE) and [MINICPM.md](MINICPM.md). MiniCPM-Embedding-Light is
+  used under its upstream model-card licence.
+- **Standards documents:** remain the copyright of their issuing bodies. The ACO
+  2023 and NASAA 2016 sources are published here with recorded rights-holder
+  permission; the National Standard is CC-BY-4.0. See
+  [data/au/PERMISSIONS.md](data/au/PERMISSIONS.md) and the per-source flags in
+  `data/*/manifest.json`. If permission is withdrawn, remove the directory and
+  restore `redistribute: false`.
 
 ---
 
-**Stack:** FastAPI, Next.js 16, ChromaDB, sentence-transformers, any OpenAI-compatible LLM
-**OpenBMB:** MiniCPM5-1B · MiniCPM-Embedding-Light · UltraRAG
-**Built for:** Australian organic farmers, certifiers, and industry bodies — now multi-country
+**Stack:** OpenBMB MiniCPM5-1B/2B · MiniCPM-Embedding-Light · FastAPI · Next.js 16 · ChromaDB
+**Compliance layer:** OrgStandardsBot — AU organic standards RAG, citation verification and refusal guard
+**Built for:** Australian organic farmers, certifiers, and industry bodies — local-first by default
